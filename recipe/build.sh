@@ -16,12 +16,14 @@ else
 fi
 
 Python_INCLUDE_DIR="$(python -c 'import sysconfig; print(sysconfig.get_path("include"))')"
+Python_LIBRARY="$(python -c 'import sysconfig; print(sysconfig.get_config_var("LDLIBRARY"))')"
 
 cmake -G Ninja \
     ${CMAKE_ARGS} \
     -DCMAKE_INSTALL_PREFIX=$PREFIX \
     -DPython_EXECUTABLE="${PYTHON}" \
     -DPython_INCLUDE_DIR=${Python_INCLUDE_DIR} \
+    -DPython_LIBRARY=$PREFIX/lib/${Python_LIBRARY} \
     ..
 
 cmake --build . -- -v
