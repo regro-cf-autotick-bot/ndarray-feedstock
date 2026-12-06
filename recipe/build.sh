@@ -15,7 +15,14 @@ else
   CMAKE_ARGS+=" -DNDARRAY_TEST=NO"
 fi
 
-cmake -G Ninja ${CMAKE_ARGS} -DCMAKE_INSTALL_PREFIX=$PREFIX ..
+Python_INCLUDE_DIR="$(python -c 'import sysconfig; print(sysconfig.get_path("include"))')"
+
+cmake -G Ninja \
+    ${CMAKE_ARGS} \
+    -DCMAKE_INSTALL_PREFIX=$PREFIX \
+    -DPython_EXECUTABLE="${PYTHON}" \
+    -DPython_INCLUDE_DIR=${Python_INCLUDE_DIR} \
+    ..
 
 cmake --build . -- -v
 
